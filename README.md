@@ -2,35 +2,45 @@
 
 A fast, lightweight Windows controller for **Ajazz & Mirabox Stream Docks**, rebuilt from the ground up in **Rust** to eliminate the heavy RAM and CPU overhead of the stock Stream Dock software.
 
-[![Download Latest Installer](https://img.shields.io/badge/Download-AjazzRust--Setup--1.0.0.exe-22c55e?style=for-the-badge&logo=windows)](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest/download/AjazzRust-Setup-1.0.0.exe)
+[![Download Latest Installer](https://img.shields.io/badge/Download-AjazzRust--Setup--1.1.0.exe-22c55e?style=for-the-badge&logo=windows)](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest/download/AjazzRust-Setup-1.1.0.exe)
 [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/definitelynotthechosenone)
 
 ---
 
 ## Why I Built This (RAM Comparison)
 
-The official Stream Dock software keeps a full Qt/WebEngine browser and bundled Node.js processes alive in the background even when minimized to the system tray. **AjazzRust Studio** splits the app into a tiny native Rust tray daemon (`ajazz-daemon.exe`) and an on-demand desktop editor (`ajazz-studio.exe`):
+The official Stream Dock software keeps a Qt5 + embedded Chromium (`QCefView`) main process (~454 MB), multiple `node20.exe` plugin runtimes, and helper services alive in the background even when minimized to the system tray. **AjazzRust Studio** splits the app into a single native Rust tray daemon (`ajazz-daemon.exe`) and an on-demand desktop editor (`ajazz-studio.exe`):
 
-| Mode | Background Memory (Task Manager Private WS) |
-| :--- | :---: |
-| **Official Stream Dock Software (minimized)** | ~250 â€“ 400+ MB |
-| **AjazzRust Daemon (Studio closed, normal daily use)** | **~36 MB** |
+| Mode | Processes | Background Memory (Task Manager Private WS) |
+| :--- | :---: | :---: |
+| **Official Stream Dock AJAZZ (with active plugins)** | 12 processes | **~806 MB** (~454 MB app + ~352 MB plugins) |
+| **AjazzRust Daemon (Studio closed, normal daily use)** | **1 process** | **~37 MB** (~95% less RAM) |
 
-When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2 memory is immediately freed back to Windows while `ajazz-daemon.exe` keeps running silently in your system tray at **~36 MB**.
+When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2 memory is immediately freed back to Windows while `ajazz-daemon.exe` keeps running silently in your system tray at **~37 MB**.
+
+---
+
+## What's New in v1.1.0
+
+- **Full Windows 10 (64-bit) & Windows 11 Compatibility:** Verified standalone execution on clean Windows 10 and Windows 11 installs.
+- **Zero VC++ Redistributable Required:** Statically linked MSVC C runtime (`+crt-static`) with zero `VCRUNTIME140.dll` dependencies.
+- **Automatic WebView2 Setup + Offline Browser Fallback:** Installer automatically detects and installs Microsoft Edge WebView2 Runtime on Windows 10 if missing, and `ajazz-studio.exe` falls back to your default web browser if WebView2 is unavailable offline.
+- **Embedded Windows 10/11 DPI-Aware Manifests & Explicit TLS 1.2/1.3:** Proper `PerMonitorV2` DPI scaling and WinHTTP TLS 1.2/1.3 support for Discord OAuth and Marketplace downloads on older Windows 10 builds.
+- **Unified Versioning:** Synchronized `v1.1.0` metadata across daemon, Studio window title, tray tooltip, Support modal, and installer properties.
 
 ---
 
 ## Features
 
 - **Multi-Device Auto-Detection:** Automatically adapts its USB HID protocol, LCD resolution/rotation, and Studio layout for:
-  - **Ajazz AKP03E Rev.2 (AKP03EV25) / AKP03 Rev.1 / Mirabox N3 / Soomfon CN003** (`3Ã—2` + 3 macro buttons + 3 knobs)
-  - **Ajazz AKP153 / AKP153E / AKP153R** (`6Ã—3` = 15 keys + 3 side LCDs)
-  - **Stream Dock 293 / 293S / 293V3 / M18** (`5Ã—3`)
-  - **Stream Dock N4 / N4 Pro / Ajazz AKP05** (`5Ã—2` + 4 bottom knobs)
-  - **Stream Dock XL** (`8Ã—4`) and compatible vendor HID devices
-- **Real-Time 125 Hz WASAPI Voice Meter:** Live mic/output loudness bar spanning 1â€“3 horizontal LCD keys (`NVIDIA Broadcast` segmented LED or `Staircase` styles, including processed NVIDIA Broadcast output monitoring)
+  - **Ajazz AKP03E Rev.2 (AKP03EV25) / AKP03 Rev.1 / Mirabox N3 / Soomfon CN003** (`3×2` + 3 macro buttons + 3 knobs)
+  - **Ajazz AKP153 / AKP153E / AKP153R** (`6×3` = 15 keys + 3 side LCDs)
+  - **Stream Dock 293 / 293S / 293V3 / M18** (`5×3`)
+  - **Stream Dock N4 / N4 Pro / Ajazz AKP05** (`5×2` + 4 bottom knobs)
+  - **Stream Dock XL** (`8×4`) and compatible vendor HID devices
+- **Real-Time 125 Hz WASAPI Voice Meter:** Live mic/output loudness bar spanning 1–3 horizontal LCD keys (`NVIDIA Broadcast` segmented LED or `Staircase` styles, including processed NVIDIA Broadcast output monitoring)
 - **Built-In Native Rust Integrations (Zero Background Bloat):**
-  - **Discord:** Native local IPC for Mic Mute, Deafen, and live Soundboard browsing *(enter your own Discord Client ID & Secret locally inside Studio)*
+  - **Discord:** Automatic local IPC hookup for Mic Mute, Deafen, and live Soundboard browsing *(enter your own Discord Client ID & Secret locally inside Studio)*
   - **Spotify Easy:** Live album art, scrolling track title marquee, playback & per-app Spotify volume
   - **Audio & Volume Controller:** Per-device Speaker/Earphone/Mic volume & mute, 1-click default audio output switching, per-app volume, and native Windows Volume OSD
   - **System Performance Monitor:** Live CPU temp (via MSI Afterburner / HWiNFO shared memory), NVIDIA GPU temp (NVML), RAM usage %, and customizable Windows Toast alerts
@@ -44,21 +54,21 @@ When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2
 
 ## Installation
 
-1. Download **`AjazzRust-Setup-1.0.0.exe`** from the [**Latest Release**](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest).
+1. Download **`AjazzRust-Setup-1.1.0.exe`** from the [**Latest Release**](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest).
 2. Close or uninstall the original Stream Dock software so only one app communicates with your USB Stream Dock.
-3. Run the installer (per-user install to `%LOCALAPPDATA%\AjazzRust` â€” no admin/UAC required), choose which optional plugins you want, and launch **AjazzRust Studio**!
+3. Run the installer (per-user install to `%LOCALAPPDATA%\AjazzRust` — no admin/UAC required), choose which optional plugins you want, and launch **AjazzRust Studio**.
 
-> **Note on Windows SmartScreen / Antivirus:** Because this is a free, unsigned indie build without a paid Authenticode certificate, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info â†’ Run anyway** after verifying the SHA-256 checksum below.
+> **Note on Windows SmartScreen / Antivirus:** Because this is a free, unsigned indie build without a paid Authenticode certificate, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info → Run anyway** after verifying the SHA-256 checksum below.
 
-### Checksum (`v1.0.0`)
+### Checksum (`v1.1.0`)
 
 ```text
-948280BE9B039A548437089B7FC15ABABC7FC0D3BC4D5BC9019DA698A1F2D0D8  AjazzRust-Setup-1.0.0.exe
+096D2226405BAA15462B08AD77BA61CF66CAC216F2D2019BDEFFEF172965ACAD  AjazzRust-Setup-1.1.0.exe
 ```
 
 Verify in PowerShell:
 ```powershell
-Get-FileHash .\AjazzRust-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\AjazzRust-Setup-1.1.0.exe -Algorithm SHA256
 ```
 
 ---
@@ -74,5 +84,5 @@ Get-FileHash .\AjazzRust-Setup-1.0.0.exe -Algorithm SHA256
 
 If **AjazzRust Studio** saved your RAM and improved your Stream Dock setup, feel free to support development:
 
-- â˜• **Ko-fi:** https://ko-fi.com/definitelynotthechosenone
-- ðŸ’» **GitHub:** https://github.com/DefinitelyNotTheChosenOne
+- **Ko-fi:** https://ko-fi.com/definitelynotthechosenone
+- **GitHub:** https://github.com/DefinitelyNotTheChosenOne
