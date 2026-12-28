@@ -2,7 +2,7 @@
 
 A fast, lightweight Windows controller for **Ajazz & Mirabox Stream Docks**, rebuilt from the ground up in **Rust** to eliminate the heavy RAM and CPU overhead of the stock Stream Dock software.
 
-[![Download Latest Installer](https://img.shields.io/badge/Download-AjazzRust--Setup--1.1.0.exe-22c55e?style=for-the-badge&logo=windows)](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest/download/AjazzRust-Setup-1.1.0.exe)
+[![Download Latest Installer](https://img.shields.io/badge/Download-AjazzRust--Setup--1.1.1.exe-22c55e?style=for-the-badge&logo=windows)](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest/download/AjazzRust-Setup-1.1.1.exe)
 [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/definitelynotthechosenone)
 
 ---
@@ -20,13 +20,13 @@ When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2
 
 ---
 
-## What's New in v1.1.0
+## What's New in v1.1.1
 
-- **Full Windows 10 (64-bit) & Windows 11 Compatibility:** Verified standalone execution on clean Windows 10 and Windows 11 installs.
-- **Zero VC++ Redistributable Required:** Statically linked MSVC C runtime (`+crt-static`) with zero `VCRUNTIME140.dll` dependencies.
-- **Automatic WebView2 Setup + Offline Browser Fallback:** Installer automatically detects and installs Microsoft Edge WebView2 Runtime on Windows 10 if missing, and `ajazz-studio.exe` falls back to your default web browser if WebView2 is unavailable offline.
-- **Embedded Windows 10/11 DPI-Aware Manifests & Explicit TLS 1.2/1.3:** Proper `PerMonitorV2` DPI scaling and WinHTTP TLS 1.2/1.3 support for Discord OAuth and Marketplace downloads on older Windows 10 builds.
-- **Unified Versioning:** Synchronized `v1.1.0` metadata across daemon, Studio window title, tray tooltip, Support modal, and installer properties.
+- **Native Hotkey Recording + Manual Shortcut Picker:** Captures shortcuts even when intercepted by WebView2 or global apps (`Alt+6`, `Alt+F10`, `Win+Shift+S`, `F1–F24`, `Numpad`, `PrtSc`, Media keys), displays accurate key names, and adds clickable `Ctrl` / `Alt` / `Shift` / `Win` toggles + key dropdown.
+- **Upgraded `SendInput` Hotkey Engine:** Uses real hardware scan codes (`MapVirtualKeyW`), extended-key flags, left/right modifier VKs, and realistic key-hold timing so DirectInput games, Discord, OBS, and NVIDIA ShadowPlay receive key combos reliably.
+- **1-Click Admin Mode for ShadowPlay & Elevated Games:** Seamlessly relaunch `ajazz-daemon.exe` elevated right from the Hotkey inspector when you need hotkeys to reach High-Integrity targets like NVIDIA ShadowPlay (`nvsphelper64.exe`) or admin games.
+- **Clean English Discord Action Names:** Automatically cleans up garbled/Chinese imported action names (`Discord Mic Mute`, `Discord Soundboard`, `Discord Deafen`).
+- **Full Windows 10 (64-bit) & Windows 11 Support:** Standalone static MSVC CRT (zero `VCRUNTIME140.dll` dependency), automatic WebView2 setup + offline browser fallback, DPI-aware manifests, and explicit TLS 1.2/1.3 WinHTTP support.
 
 ---
 
@@ -54,21 +54,21 @@ When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2
 
 ## Installation
 
-1. Download **`AjazzRust-Setup-1.1.0.exe`** from the [**Latest Release**](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest).
+1. Download **`AjazzRust-Setup-1.1.1.exe`** from the [**Latest Release**](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest).
 2. Close or uninstall the original Stream Dock software so only one app communicates with your USB Stream Dock.
 3. Run the installer (per-user install to `%LOCALAPPDATA%\AjazzRust` — no admin/UAC required), choose which optional plugins you want, and launch **AjazzRust Studio**.
 
 > **Note on Windows SmartScreen / Antivirus:** Because this is a free, unsigned indie build without a paid Authenticode certificate, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info → Run anyway** after verifying the SHA-256 checksum below.
 
-### Checksum (`v1.1.0`)
+### Checksum (`v1.1.1`)
 
 ```text
-096D2226405BAA15462B08AD77BA61CF66CAC216F2D2019BDEFFEF172965ACAD  AjazzRust-Setup-1.1.0.exe
+DF5F25BA07078038DCB2C46276A195CF185132C4AC8255A90DF11FE4A2411928  AjazzRust-Setup-1.1.1.exe
 ```
 
 Verify in PowerShell:
 ```powershell
-Get-FileHash .\AjazzRust-Setup-1.1.0.exe -Algorithm SHA256
+Get-FileHash .\AjazzRust-Setup-1.1.1.exe -Algorithm SHA256
 ```
 
 ---
