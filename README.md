@@ -53,7 +53,7 @@ When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2
 ### Checksum (`v1.0.0`)
 
 ```text
-917371AAE4C8D2785A7FB008B250F704AA5FA4E76483942731E6FAC7B6740D60  AjazzRust-Setup-1.0.0.exe
+23E998F2A34E17E4B30B82F8607603246DD3E10AF681F38B7EF667F56C8E0EB3  AjazzRust-Setup-1.0.0.exe
 ```
 
 Verify in PowerShell:
