@@ -2,7 +2,7 @@
 
 A fast, lightweight Windows controller for **Ajazz & Mirabox Stream Docks**, rebuilt from the ground up in **Rust** to eliminate the heavy RAM and CPU overhead of the stock Stream Dock software.
 
-[![Download Latest Installer](https://img.shields.io/badge/Download-AjazzRust--Setup--1.1.2.exe-22c55e?style=for-the-badge&logo=windows)](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest/download/AjazzRust-Setup-1.1.2.exe)
+[![Download Latest Installer](https://img.shields.io/badge/Download-AjazzRust--Setup--1.1.3.exe-22c55e?style=for-the-badge&logo=windows)](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest/download/AjazzRust-Setup-1.1.3.exe)
 [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/definitelynotthechosenone)
 
 ---
@@ -14,22 +14,19 @@ The official Stream Dock software keeps a Qt5 + embedded Chromium (`QCefView`) m
 | Mode | Processes | Background Memory (Task Manager Private WS) |
 | :--- | :---: | :---: |
 | **Official Stream Dock AJAZZ (with active plugins)** | 12 processes | **~806 MB** (~454 MB app + ~352 MB plugins) |
-| **AjazzRust Daemon v1.1.2 (Studio closed, steady idle)** | **1 process** | **~5 – 15 MB** (~98–99% less RAM) |
+| **AjazzRust Daemon (Studio closed, steady idle)** | **1 process** | **~5 – 15 MB** (~98–99% less RAM) |
 
 When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2 memory is immediately freed back to Windows while `ajazz-daemon.exe` keeps running silently in your system tray at **~5–15 MB**.
 
 ---
 
-## What's New in v1.1.2
+## What's New in v1.1.3
 
-- **Ultra-Low Background RAM Pass (~48 MB → ~5–15 MB steady idle):**
-  - Capped the Tokio async runtime from per-core defaults (e.g., 12 worker threads) down to **2 worker threads**, eliminating idle thread stacks and allocator arenas.
-  - Added **automatic off-page GIF cache eviction** on scene switches so only animated GIFs on your currently active page stay decoded in RAM.
-  - Added **periodic idle Windows working-set trimming** (`K32EmptyWorkingSet`) so one-time startup/WinRT pages return to Windows Standby RAM over multi-hour uptimes.
-- **Includes all v1.1.1 & v1.1.0 Improvements:**
-  - Native hotkey recording + manual `Ctrl`/`Alt`/`Shift`/`Win` + key dropdown picker, hardware-scancode `SendInput`, and **1-click Admin Mode** for NVIDIA ShadowPlay & elevated games.
-  - Automatic English cleanup for garbled/Chinese imported Discord action names.
-  - Full **Windows 10 (64-bit) & Windows 11** compatibility with standalone static MSVC CRT (zero `VCRUNTIME140.dll` dependency), automatic WebView2 setup + offline browser fallback, DPI-aware manifests, and explicit TLS 1.2/1.3 WinHTTP support.
+- **Fixed Boot-Splash Logo Bleed Across All Stream Dock Models:** Automatically sends a full hardware LCD framebuffer clear (`CLE 0xFF` + `STP`) on USB connect, hot-plug/multi-device switch, device sleep wake, and Windows PC sleep/hibernate resume — eliminating residual factory splash-screen artifacts behind keys on **AKP03 / AKP03E / N3**, **AKP153 / 153E / 153R**, **293 / 293S / 293V3 / M18**, **N4 / N4 Pro / AKP05**, and **XL**.
+- **Includes all v1.1.2 / v1.1.1 / v1.1.0 Improvements:**
+  - Ultra-low background RAM (~5–15 MB steady idle via 2-thread Tokio cap, off-page GIF cache eviction, and periodic idle working-set trimming).
+  - Native hotkey recording + manual `Ctrl`/`Alt`/`Shift`/`Win` + key picker, hardware-scancode `SendInput`, and **1-click Admin Mode** for NVIDIA ShadowPlay & elevated games.
+  - Full **Windows 10 (64-bit) & Windows 11** compatibility with standalone static MSVC CRT (zero `VCRUNTIME140.dll`), automatic WebView2 setup + offline browser fallback, DPI-aware manifests, and explicit TLS 1.2/1.3 WinHTTP support.
 
 ---
 
@@ -57,21 +54,21 @@ When you close the **AjazzRust Studio** editor window, 100% of the UI / WebView2
 
 ## Installation
 
-1. Download **`AjazzRust-Setup-1.1.2.exe`** from the [**Latest Release**](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest).
+1. Download **`AjazzRust-Setup-1.1.3.exe`** from the [**Latest Release**](https://github.com/DefinitelyNotTheChosenOne/AjazzRust-Studio/releases/latest).
 2. Close or uninstall the original Stream Dock software so only one app communicates with your USB Stream Dock.
 3. Run the installer (per-user install to `%LOCALAPPDATA%\AjazzRust` — no admin/UAC required), choose which optional plugins you want, and launch **AjazzRust Studio**.
 
 > **Note on Windows SmartScreen / Antivirus:** Because this is a free, unsigned indie build without a paid Authenticode certificate, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info → Run anyway** after verifying the SHA-256 checksum below.
 
-### Checksum (`v1.1.2`)
+### Checksum (`v1.1.3`)
 
 ```text
-788579B6DA56DF4858BEE4CC70559CB98844BF493DF8CD3D8FF6F28715F0BE27  AjazzRust-Setup-1.1.2.exe
+EF1A7FBCAA14BCC38CF325119B60F61B57CF9081C4B45697C749246817870916  AjazzRust-Setup-1.1.3.exe
 ```
 
 Verify in PowerShell:
 ```powershell
-Get-FileHash .\AjazzRust-Setup-1.1.2.exe -Algorithm SHA256
+Get-FileHash .\AjazzRust-Setup-1.1.3.exe -Algorithm SHA256
 ```
 
 ---
